@@ -9,7 +9,7 @@
 ***
 
 Currently found hardware flaws that are unit specific are:
-* Little scratch-like areas under the glass around the front camera, most likely caused by production process responsible for handling the camera hole cut. Doesn't seem to affect front camera image. Confirmed **1 unit** ~Tadi.
+* [Little scratch-like areas](https://i.imgur.com/Ww6ezfH.jpg) under the glass around the front camera, most likely caused by production process responsible for handling the camera hole cut. Doesn't seem to affect front camera image. Visible mostly in bright light at an angle. Confirmed **1 unit** ~Tadi.
 * Supposed extreme heating and dimmed, messed up backlight brightness behavior that is observed while changing the brightness level by either the slider and the kernel node. Confirmed **1 unit** ~SkyKing. Can be easily tested with root shell on the stock kernel: `for i in $(seq 4095); do echo $i > /sys/class/backlight/panel0-backlight/brightness ; cat /sys/class/backlight/backlight/brightness ; sleep 0.000001 ; done;` - on a proper unit it has to constantly increase the brightness, never push it down (make sure that backlight timeout is preferably 5 minutes in settings).
 * Power button is acceptably wobbly. Possibly all units? ~Tadi
 
