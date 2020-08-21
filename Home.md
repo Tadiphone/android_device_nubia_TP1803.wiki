@@ -20,6 +20,7 @@ Currently found all unit sw & hw flaws/characteristics are:
 * Default offline charging implementation can't run with custom system, said to be an issue coming from vendor scripts.
 * There's just two notification LED colors: green and red. Both are really dim, so not really reliable. Maybe an _OC_ is possible?
 * Apps relying on DRM freeze on AOSP 10 GSI, including DRM Info app and Chrome. Widevine isn't present.
+* Touch detection always stays at the same pressure and size levels, both `0.56`. The minimal distance of detected initial movement is around 1-2 milimeters.
 * Low call loudspeaker volume, at least on matching stock CAF tag system image ~Tadi.
 * _The default rear camera is extremely dim due to being forced to ISO 100._ Fixable by renaming `com.qti.sensor.nx629j_imx586.so` file in `/vendor/lib64/camera/` to `com.qti.sensor.tp1803_imx586.so`. Further exposure modifications are possible.
 * _`IBootControl` **causes bootloops** on non-stock system images._ `/vendor/etc/vintf/manifest.xml` modification is required (the whole `hal format` section of IBootControl has to go away.
