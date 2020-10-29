@@ -5,6 +5,8 @@
 * [Device specs](https://docs.google.com/document/d/1L9iN0uMFwfTWCCdeRCWq9BEx9ONAWlQfJr3uVfhvD-E/)
 * [System dump](https://git.rip/dumps/nubia/tp1803)
 * [Raw firmware](https://drive.google.com/drive/folders/1PZcb8x5lUJpL8zSRouZqt-PnngTKiHNy)
+* [Releases and announcements](https://t.me/TP1803_repo)
+* `aHR0cHM6Ly90Lm1lL2pvaW5jaGF0L0Z5b0JpRW1FZi1FWVI0bm13dXQxblE=`
 
 ***
 
@@ -24,10 +26,10 @@ Currently found all unit sw & hw flaws/characteristics are:
 * The brightness difference between the value 1 and 5 in the linear kernel node starts at the value of 5. As much as this is trivial, it may cut a bit of usable brightness slider area. It can be possibly solved in kernel or mapped out in the framework.
 * Max display brightness creates a bit of warmness in the bottom.
 * Power button is acceptably wobbly (clicky and solid enough, but not as tight as volume and shortcut buttons).
-* _GPS is picky._ Fixed by updated GPS stack (non-stock vendor).
-* _Default offline charging implementation can't run with custom system._ Fixed on non-stock ROMs.
+* ~~GPS is picky.~~ Fixed by updated GPS stack (non-stock vendor).
+* ~~Default offline charging implementation can't run with custom system.~~ Fixed on non-stock ROMs.
 * There's just two notification LED colors: green and red. Both are really dim, so not really reliable. Maybe an _OC_ is possible?
-* _Apps relying on DRM freeze on AOSP 10 GSI, including DRM Info app and Chrome. Widevine isn't present._ Fixed on non-stock vendor.
+* ~~Apps relying on DRM freeze on AOSP 10 GSI, including DRM Info app and Chrome. Widevine isn't present.~~ Fixed on non-stock vendor.
 * Touch detection always stays at the same pressure and size levels, both `0.56`. The minimal distance of detected initial movement is around 1-2 milimeters.
 * Sometimes (rarely) right after display wake up it can glitch itself (for example mirroring the lines). This state is connected with touch unavailability. Both events can happen at once or separately. This may be due to clocks, a mode, ESD or hardware design.
 * Sometimes the rear camera can _unlucky boot_, this seems to be connected with the ambient lighting. A phone booted in dim environment seems to be more likely to boot with an exposure time that stays no matter the settings or a black viewfinder.
@@ -35,8 +37,8 @@ Currently found all unit sw & hw flaws/characteristics are:
 * For now, creating a 5 GHz hotspot seems impossible.
 * Some people reported that clicking reboot in the system can actually boot to EDL. Needs more confirming.
 * _Low call loudspeaker volume, at least on matching stock CAF tag system image ~Tadi._
-* _The default rear camera is extremely dim due to being forced to ISO 100._ Fixable by renaming `com.qti.sensor.nx629j_imx586.so` file in `/vendor/lib64/camera/` to `com.qti.sensor.tp1803_imx586.so`. Further exposure modifications are possible.
-* _`IBootControl` causes bootloops on non-stock system images._ `/vendor/etc/vintf/manifest.xml` modification is required (the whole `hal format` section of IBootControl has to go away. Not a problem on non-stock vendor.
-* _By default, the phh's GSI doubles the logarythmic brightness changes._ This requires a toggle to be clicked in the Treble App shipped with the GSI.
-* _Stock ships with `persist.radio.multisim.config` set to `dsds` in vendor, so some systems may dislike it._ This is fixed by changing this prop to `ssss`, as it's a single SIM device. Not a problem on non-stock vendor.
-* _Stock fastboot mode is really limited._ This is solved by flashing custom abl.
+* ~~The default rear camera is extremely dim due to being forced to ISO 100.~~ Fixable by renaming `com.qti.sensor.nx629j_imx586.so` file in `/vendor/lib64/camera/` to `com.qti.sensor.tp1803_imx586.so`. Further exposure modifications are possible.
+* ~~`IBootControl` causes bootloops on non-stock system images.~~ `/vendor/etc/vintf/manifest.xml` modification is required (the whole `hal format` section of IBootControl has to go away. Not a problem on non-stock vendor.
+* ~~By default, the phh's GSI doubles the logarythmic brightness changes.~~ This requires a toggle to be clicked in the Treble App shipped with the GSI.
+* ~~Stock ships with `persist.radio.multisim.config` set to `dsds` in vendor, so some systems may dislike it.~~ This is fixed by changing this prop to `ssss`, as it's a single SIM device. Not a problem on non-stock vendor.
+* ~~Stock fastboot mode is really limited.~~ This is solved by flashing custom abl.
