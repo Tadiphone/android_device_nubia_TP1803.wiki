@@ -1,4 +1,4 @@
-**TP1803**, known to the media as **Nubia Mini 5G** is an OEM-unsupported Snapdragon 855+ powered engineering/concept device, distributed brand new in boxes in rather unspecified numbers, supposedly around thousand units. The most attractive characteristics are **secure boot off** state (at least the **SEC_BOOT1** fuse that controls most of verification, except MBA, modem and Qualcomm-controlled bootchain parts **isn't blown**), 5G modem, compact size and low pricing.
+**TP1803**, known to the media as **Nubia Mini 5G** is an OEM-unsupported Snapdragon 855+ powered engineering/concept device, distributed brand new in boxes in rather unspecified numbers, supposedly around thousand units. The most attractive characteristics are **secure boot off** state (at least the **SEC_BOOT1** fuse that controls most of verification, except MBA, modem and Qualcomm-controlled bootchain parts **isn't blown**, the other fuses are pending testing), 5G modem, compact size and low pricing.
 
 ***
 
@@ -8,22 +8,35 @@
 
 ***
 
-Currently found hardware flaws that are unit specific are:
+**NOTE**:
+Because this project is about dealing with a unique preproduction-like device and because our ideas towards it are rather clear, the following list is made to help you decide if you're willing to join in, especially while thinking about daily usage. It's aimed to be as comprehensive as possible, so if something isn't listed here, you may assume that it doesn't affect TP1803. If unsure, feel free to ask. We're doing our best to be clear and transparent, and over 30 units are already in people's hands globally over the world. The amount of Chinese users is said to be bigger.
+
+***
+
+Currently found hardware flaws/characteristics that are more or less unit specific are:
 * [Little scratch-like areas](https://i.imgur.com/Ww6ezfH.jpg) under the glass around the front camera, most likely caused by production process responsible for handling the camera hole cut. Doesn't seem to affect front camera image. Visible mostly in bright light at an angle. Confirmed **1 unit** ~Tadi.
 * Supposed extreme heating and dimmed, messed up backlight brightness behavior that is observed while changing the brightness level by either the slider and the kernel node. Confirmed **1 unit** ~SkyKing. Can be easily tested with root shell on the stock kernel: `for i in $(seq 4095); do echo $i > /sys/class/backlight/panel0-backlight/brightness ; cat /sys/class/backlight/backlight/brightness ; sleep 0.000001 ; done;` - on a proper unit it has to constantly increase the brightness, never push it down (make sure that backlight timeout is preferably 5 minutes in settings). **This unit died**.
+* Display white balance between units can differ a little bit (not really visible without a second unit in hand).
+* Rear camera focus behavior can differ, a given range can have a "jump" that is best visible with slow swiping on manual focus slider, for example in Open Camera. The unit where this is really pronounced is owned by Wyroczen. This may be potentially solvable by applying actuator driver modifications.
+* Vibration sound between units can differ.
 
 Currently found all unit sw & hw flaws/characteristics are:
 * The brightness difference between the value 1 and 5 in the linear kernel node starts at the value of 5. As much as this is trivial, it may cut a bit of usable brightness slider area. It can be possibly solved in kernel or mapped out in the framework.
 * Max display brightness creates a bit of warmness in the bottom.
 * Power button is acceptably wobbly (clicky and solid enough, but not as tight as volume and shortcut buttons).
-* **GPS is picky**. It works at random, no further debugging attempts have been made.
-* Default offline charging implementation can't run with custom system, said to be an issue coming from vendor scripts.
+* _GPS is picky._ Fixed by updated GPS stack (non-stock vendor).
+* _Default offline charging implementation can't run with custom system._ Fixed on non-stock ROMs.
 * There's just two notification LED colors: green and red. Both are really dim, so not really reliable. Maybe an _OC_ is possible?
-* Apps relying on DRM freeze on AOSP 10 GSI, including DRM Info app and Chrome. Widevine isn't present.
+* _Apps relying on DRM freeze on AOSP 10 GSI, including DRM Info app and Chrome. Widevine isn't present._ Fixed on non-stock vendor.
 * Touch detection always stays at the same pressure and size levels, both `0.56`. The minimal distance of detected initial movement is around 1-2 milimeters.
-* Low call loudspeaker volume, at least on matching stock CAF tag system image ~Tadi.
+* Sometimes (rarely) right after display wake up it can glitch itself (for example mirroring the lines). This state is connected with touch unavailability. Both events can happen at once or separately. This may be due to clocks, a mode, ESD or hardware design.
+* Sometimes the rear camera can _unlucky boot_, this seems to be connected with the ambient lighting. A phone booted in dim environment seems to be more likely to boot with an exposure time that stays no matter the settings or a black viewfinder.
+* The camera processing (at least the viewfinder) has an inbuilt form of tonemapping. By definition, it's a feature, but probably not the one that we'd like to have enabled by default.
+* For now, creating a 5 GHz hotspot seems impossible.
+* Some people reported that clicking reboot in the system can actually boot to EDL. Needs more confirming.
+* _Low call loudspeaker volume, at least on matching stock CAF tag system image ~Tadi._
 * _The default rear camera is extremely dim due to being forced to ISO 100._ Fixable by renaming `com.qti.sensor.nx629j_imx586.so` file in `/vendor/lib64/camera/` to `com.qti.sensor.tp1803_imx586.so`. Further exposure modifications are possible.
-* _`IBootControl` **causes bootloops** on non-stock system images._ `/vendor/etc/vintf/manifest.xml` modification is required (the whole `hal format` section of IBootControl has to go away.
+* _`IBootControl` causes bootloops on non-stock system images._ `/vendor/etc/vintf/manifest.xml` modification is required (the whole `hal format` section of IBootControl has to go away. Not a problem on non-stock vendor.
 * _By default, the phh's GSI doubles the logarythmic brightness changes._ This requires a toggle to be clicked in the Treble App shipped with the GSI.
-* _Stock ships with `persist.radio.multisim.config` set to `dsds` in vendor, so some systems may dislike it._ This is fixed by changing this prop to `ssss`, as it's a single SIM device.
-* _Stock fastboot mode is really limited._ This is solved by flashing custom abl, that currently comes with few hiccups, but is otherwise more usable.
+* _Stock ships with `persist.radio.multisim.config` set to `dsds` in vendor, so some systems may dislike it._ This is fixed by changing this prop to `ssss`, as it's a single SIM device. Not a problem on non-stock vendor.
+* _Stock fastboot mode is really limited._ This is solved by flashing custom abl.
