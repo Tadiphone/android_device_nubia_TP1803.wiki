@@ -1,4 +1,4 @@
-**TP1803**, known to the media as **Nubia Mini 5G** is an OEM-unsupported Snapdragon 855+ powered engineering/concept device, distributed brand new in boxes in rather unspecified numbers, supposedly around thousand units. The most attractive characteristics are **secure boot off** state (at least the **SEC_BOOT1** fuse that controls most of verification, except MBA, modem and Qualcomm-controlled bootchain parts **isn't blown**, the other fuses are pending testing), 5G modem, compact size and low pricing.
+**TP1803**, known to the media as **Nubia Mini 5G** is an OEM-unsupported Snapdragon 855 powered engineering/concept device, distributed brand new in boxes in rather unspecified numbers, supposedly around thousand units. The most attractive characteristics are **secure boot off** state (at least the **SEC_BOOT1** fuse that controls most of verification, except MBA, modem and Qualcomm-controlled bootchain parts **isn't blown**, the other fuses are pending testing), 5G modem, compact size and low pricing.
 
 ***
 
