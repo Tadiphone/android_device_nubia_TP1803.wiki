@@ -32,13 +32,13 @@ Currently found all unit sw & hw flaws/characteristics are:
 * ~~Apps relying on DRM freeze on AOSP 10 GSI, including DRM Info app and Chrome. Widevine isn't present.~~ Fixed on non-stock vendor.
 * Touch detection always stays at the same pressure and size levels, both `0.56`. The minimal distance of detected initial movement is around 1-2 milimeters.
 * Sometimes (rarely) right after display wake up it can glitch itself (for example mirroring the lines). This state is connected with touch unavailability. Both events can happen at once or separately. This may be due to clocks, a mode, ESD or hardware design.
-* Sometimes the rear camera can _unlucky boot_, this seems to be connected with the ambient lighting. A phone booted in dim environment seems to be more likely to boot with an exposure time that stays no matter the settings or a black viewfinder.
-* The camera processing (at least the viewfinder) has an inbuilt form of tonemapping. By definition, it's a feature, but probably not the one that we'd like to have enabled by default.
+* ~~Sometimes the rear camera can _unlucky boot_, this seems to be connected with the ambient lighting. A phone booted in dim environment seems to be more likely to boot with an exposure time that stays no matter the settings or a black viewfinder.~~ Fixed on non-stock (11) vendor.
+* ~~The camera processing (at least the viewfinder) has an inbuilt form of tonemapping. By definition, it's a feature, but probably not the one that we'd like to have enabled by default.~~ Fixed on non-stock (11) vendor.
 * For now, creating a 5 GHz hotspot seems impossible.
 * Some people reported that clicking reboot in the system can actually boot to EDL. Needs more confirming.
 * _Low call loudspeaker volume, at least on matching stock CAF tag system image ~Tadi._
-* ~~The default rear camera is extremely dim due to being forced to ISO 100.~~ Fixable by renaming `com.qti.sensor.nx629j_imx586.so` file in `/vendor/lib64/camera/` to `com.qti.sensor.tp1803_imx586.so`. Further exposure modifications are possible.
-* ~~`IBootControl` causes bootloops on non-stock system images.~~ `/vendor/etc/vintf/manifest.xml` modification is required (the whole `hal format` section of IBootControl has to go away. Not a problem on non-stock vendor.
-* ~~By default, the phh's GSI doubles the logarythmic brightness changes.~~ This requires a toggle to be clicked in the Treble App shipped with the GSI.
-* ~~Stock ships with `persist.radio.multisim.config` set to `dsds` in vendor, so some systems may dislike it.~~ This is fixed by changing this prop to `ssss`, as it's a single SIM device. Not a problem on non-stock vendor.
+* ~~The default rear camera is extremely dim due to being forced to ISO 100.~~ Fixable by renaming `com.qti.sensor.nx629j_imx586.so` file in `/vendor/lib64/camera/` to `com.qti.sensor.tp1803_imx586.so`. Further exposure modifications are possible. Doesn't affect custom vendors.
+* ~~`IBootControl` causes bootloops on non-stock system images.~~ `/vendor/etc/vintf/manifest.xml` modification is required (the whole `hal format` section of IBootControl has to go away. Doesn't affect custom vendors.
+* ~~By default, the phh's GSI doubles the logarythmic brightness changes.~~ This requires a toggle to be clicked in the Treble App shipped with the GSI. Doesn't seem to affect custom vendors.
+* ~~Stock ships with `persist.radio.multisim.config` set to `dsds` in vendor, so some systems may dislike it.~~ This is fixed by changing this prop to `ssss`, as it's a single SIM device. Doesn't affect custom vendors.
 * ~~Stock fastboot mode is really limited.~~ This is solved by flashing custom abl.
