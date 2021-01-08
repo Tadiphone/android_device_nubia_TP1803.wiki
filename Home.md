@@ -34,7 +34,7 @@ Currently found all unit sw & hw flaws/characteristics are:
 * Sometimes (rarely) right after display wake up it can glitch itself (for example mirroring the lines). This state is connected with touch unavailability. Both events can happen at once or separately. This may be due to clocks, a mode, ESD or hardware design.
 * ~~Sometimes the rear camera can _unlucky boot_, this seems to be connected with the ambient lighting. A phone booted in dim environment seems to be more likely to boot with an exposure time that stays no matter the settings or a black viewfinder.~~ Fixed on non-stock (11) vendor.
 * ~~The camera processing (at least the viewfinder) has an inbuilt form of tonemapping. By definition, it's a feature, but probably not the one that we'd like to have enabled by default.~~ Fixed on non-stock (11) vendor.
-* For now, creating a 5 GHz hotspot seems impossible.
+* ~~For now, creating a 5 GHz hotspot seems impossible.~~ Fixed on non-stock vendor.
 * Some people reported that clicking reboot in the system can actually boot to EDL. Needs more confirming.
 * _Low call loudspeaker volume, at least on matching stock CAF tag system image ~Tadi._
 * ~~The default rear camera is extremely dim due to being forced to ISO 100.~~ Fixable by renaming `com.qti.sensor.nx629j_imx586.so` file in `/vendor/lib64/camera/` to `com.qti.sensor.tp1803_imx586.so`. Further exposure modifications are possible. Doesn't affect custom vendors.
