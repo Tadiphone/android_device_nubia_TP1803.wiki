@@ -1,4 +1,4 @@
-**TP1803**, known to the media as **Nubia Mini 5G** is an OEM-unsupported Snapdragon 855 powered engineering/concept device, distributed brand new in boxes in rather unspecified numbers, supposedly around thousand units. The most attractive characteristics are **secure boot off** state (at least the **SEC_BOOT1** fuse that controls most of verification, except MBA, modem and Qualcomm-controlled bootchain parts **isn't blown**, the other fuses are pending testing), 5G modem, compact size and low pricing.
+**TP1803**, known to the media as **Nubia Mini 5G** is an OEM-unsupported Snapdragon 855 powered engineering/concept device, distributed brand new in boxes in rather unspecified numbers, supposedly around thousand units. The most attractive characteristics are **secure boot off** state (the **SEC_BOOT1** fuse that controls most of verification, except MBA, modem and Qualcomm-controlled bootchain parts **isn't blown**, the other fuses are confirmed to be clean too), 5G modem, compact size and low pricing.
 
 ***
 
@@ -17,9 +17,9 @@ Because this project is about dealing with a unique preproduction-like device an
 
 Currently found hardware flaws/characteristics that are more or less unit specific are:
 * [Little scratch-like areas](https://i.imgur.com/Ww6ezfH.jpg) under the glass around the front camera, most likely caused by production process responsible for handling the camera hole cut. Doesn't seem to affect front camera image. Visible mostly in bright light at an angle. Confirmed **1 unit** ~Tadi.
-* Supposed extreme heating and dimmed, messed up backlight brightness behavior that is observed while changing the brightness level by either the slider and the kernel node. Confirmed **1 unit** ~SkyKing. Can be easily tested with root shell on the stock kernel: `for i in $(seq 4095); do echo $i > /sys/class/backlight/panel0-backlight/brightness ; cat /sys/class/backlight/backlight/brightness ; sleep 0.000001 ; done;` - on a proper unit it has to constantly increase the brightness, never push it down (make sure that backlight timeout is preferably 5 minutes in settings). **This unit died**.
+* Supposed heating and dimmed, weird backlight brightness behavior that is observed while changing the brightness level by either the slider and the kernel node. Confirmed **1 unit** ~SkyKing. Can be easily tested with root shell on the stock kernel: `for i in $(seq 4095); do echo $i > /sys/class/backlight/panel0-backlight/brightness ; cat /sys/class/backlight/backlight/brightness ; sleep 0.000001 ; done;` - on a proper unit it has to constantly increase the brightness, never push it down (make sure that backlight timeout is preferably 5 minutes in settings). **This unit died**, no other known unit had the same fate, it was a faulty PMIC.
 * Display white balance between units can differ a little bit (not really visible without a second unit in hand).
-* Rear camera focus behavior can differ, a given range can have a "jump" that is best visible with slow swiping on manual focus slider, for example in Open Camera. The unit where this is really pronounced is owned by Wyroczen. This may be potentially solvable by applying actuator driver modifications.
+* Rear camera focus behavior can differ, a given range can have a (typically small) "jump" that is best visible with slow swiping on manual focus slider, for example in Open Camera. The unit where it was really pronounced is owned by Wyroczen. This may be potentially solvable by applying actuator driver modifications, but currently known solution is to apply an extra material inside to press the module into the body more, it seems to be a fully working solution.
 * Vibration sound between units can differ.
 
 Currently found all unit sw & hw flaws/characteristics are:
@@ -35,8 +35,8 @@ Currently found all unit sw & hw flaws/characteristics are:
 * ~~Sometimes the rear camera can _unlucky boot_, this seems to be connected with the ambient lighting. A phone booted in dim environment seems to be more likely to boot with an exposure time that stays no matter the settings or a black viewfinder.~~ Fixed on non-stock (11) vendor.
 * ~~The camera processing (at least the viewfinder) has an inbuilt form of tonemapping. By definition, it's a feature, but probably not the one that we'd like to have enabled by default.~~ Fixed on non-stock (11) vendor.
 * ~~For now, creating a 5 GHz hotspot seems impossible.~~ Fixed on non-stock vendor.
-* Some people reported that clicking reboot in the system can actually boot to EDL. Needs more confirming.
-* _Low call loudspeaker volume, at least on matching stock CAF tag system image ~Tadi._
+* Some people reported that clicking reboot in the system can actually boot to EDL at times. It's a rare occurrence and may be connected with freezes that may happen once in a while. Current knowledge suggests that it may be related to modem.
+* ~~_Low call loudspeaker volume, at least on matching stock CAF tag system image ~Tadi._~~ Doesn't seem to be reported now on current vendors.
 * ~~The default rear camera is extremely dim due to being forced to ISO 100.~~ Fixable by renaming `com.qti.sensor.nx629j_imx586.so` file in `/vendor/lib64/camera/` to `com.qti.sensor.tp1803_imx586.so`. Further exposure modifications are possible. Doesn't affect custom vendors.
 * ~~`IBootControl` causes bootloops on non-stock system images.~~ `/vendor/etc/vintf/manifest.xml` modification is required (the whole `hal format` section of IBootControl has to go away. Doesn't affect custom vendors.
 * ~~By default, the phh's GSI doubles the logarythmic brightness changes.~~ This requires a toggle to be clicked in the Treble App shipped with the GSI. Doesn't seem to affect custom vendors.
